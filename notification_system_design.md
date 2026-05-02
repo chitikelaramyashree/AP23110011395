@@ -1,81 +1,92 @@
 # Notification System Design
 
-## Overview
+## Approach
 
-This project is about building a simple notification system using React. The main goal was to fetch notifications from an API, sort them based on priority, and display them properly in the UI.
-
----
-
-## How it works
-
-### 1. Fetching Data
-
-- Notifications are fetched from the given API
-- Authorization token is used in headers
-- Data includes:
-  - ID
-  - Type (Placement, Result, Event)
-  - Message
-  - Timestamp
+The main goal was to design a simple and clear notification system that prioritizes important notifications and displays them in an organized way.
 
 ---
 
-### 2. Sorting Logic
+## Step 1: Understanding the Problem
 
-Notifications are sorted using two conditions:
+I first focused on understanding the requirements:
 
-- First by type priority:
-  - Placement : highest priority
-  - Result : medium
-  - Event : lowest
+- Fetch notifications from the given API
+- Prioritize them based on type
+- Sort them by time
+- Display them properly in the UI
 
-- Then by timestamp:
-  - Newer notifications come first
-
----
-
-### 3. Stage 1
-
-- Fetch notifications from API
-- Sort them based on priority and time
-- Return top 10 notifications
-- Logging is added for debugging and tracking API calls
+Instead of overcomplicating, I decided to break the problem into smaller steps.
 
 ---
 
-### 4. Stage 2
+## Step 2: Data Handling
 
-- Built a React UI to display notifications
-- Created two pages:
-  - All Notifications
-  - Priority Notifications
+I started with fetching data from the API using the provided token.
 
-- Added filtering by type
-- Implemented pagination
-- Highlighted unread vs read notifications
-- Made the UI responsive for different screen sizes
+After getting the data, I focused on how to process it:
+
+- Each notification has a type and timestamp
+- So I needed a sorting strategy
 
 ---
 
-## Components Used
+## Step 3: Sorting Strategy
 
-- Notification Card : shows each notification
-- Pages:
-  - AllNotifications.jsx
-  - PriorityNotifications.jsx
+I used a simple priority mapping:
 
----
+- Placement → highest priority
+- Result → medium
+- Event → lowest
 
-## Logging
+Then, within the same type, I sorted by timestamp (newest first).
 
-- Custom logging function is used
-- Sends logs to external logging API
-- Helps in tracking API calls and errors
+This made sure that important and recent notifications come first.
 
 ---
 
-## Error Handling
+## Step 4: Stage 1 Implementation
 
-- Handled API failures using try-catch
-- Checked response status before using data
-- Returned empty list if no notifications found
+In Stage 1:
+
+- I fetched the notifications
+- Applied sorting logic
+- Selected top 10 notifications
+
+I also added logging to track API calls and errors, which helped in debugging.
+
+---
+
+## Step 5: UI Design (Stage 2)
+
+For Stage 2, I focused on keeping the UI simple and functional.
+
+I divided it into two main views:
+
+- All Notifications → shows everything with filters and pagination
+- Priority Notifications → shows top 10 sorted notifications
+
+---
+
+## Step 6: Features Added
+
+- Filtering notifications by type
+- Pagination for better readability
+- Read vs unread distinction
+- Responsive layout for different screen sizes
+
+---
+
+## Step 7: Design Choices
+
+- Used React for modular structure
+- Kept logic separate from UI for clarity
+- Used simple sorting instead of complex algorithms
+- Focused on readability and maintainability
+
+---
+
+## Step 8: Error Handling
+
+- Used try-catch for API calls
+- Checked response status before processing data
+- Handled empty responses gracefully
