@@ -2,29 +2,80 @@
 
 ## Overview
 
-This system fetches notifications from an external API, prioritizes them, and returns the top 10 notifications based on defined rules.
+This project is about building a simple notification system using React. The main goal was to fetch notifications from an API, sort them based on priority, and display them properly in the UI.
 
-## Approach
+---
 
-1. Fetch notifications from the API using an authenticated request.
-2. Sort notifications based on:
-   - Priority: Placement > Result > Event
-   - Timestamp: Latest first
-3. Extract the top 10 notifications after sorting.
+## How it works
 
-## Sorting Logic
+### 1. Fetching Data
 
-- A priority map is used:
-  - Placement → highest priority
-  - Result → medium priority
-  - Event → lowest priority
-- If two notifications have the same type, they are sorted by timestamp (newest first).
+- Notifications are fetched from the given API
+- Authorization token is used in headers
+- Data includes:
+  - ID
+  - Type (Placement, Result, Event)
+  - Message
+  - Timestamp
 
-## Logging Middleware
+---
 
-- A reusable logging function is implemented.
-- Logs are sent to the logging API for:
-  - API requests
-  - Errors
-  - Processing steps
-- Ensures traceability and debugging support.
+### 2. Sorting Logic
+
+Notifications are sorted using two conditions:
+
+- First by type priority:
+  - Placement : highest priority
+  - Result : medium
+  - Event : lowest
+
+- Then by timestamp:
+  - Newer notifications come first
+
+---
+
+### 3. Stage 1
+
+- Fetch notifications from API
+- Sort them based on priority and time
+- Return top 10 notifications
+- Logging is added for debugging and tracking API calls
+
+---
+
+### 4. Stage 2
+
+- Built a React UI to display notifications
+- Created two pages:
+  - All Notifications
+  - Priority Notifications
+
+- Added filtering by type
+- Implemented pagination
+- Highlighted unread vs read notifications
+- Made the UI responsive for different screen sizes
+
+---
+
+## Components Used
+
+- Notification Card : shows each notification
+- Pages:
+  - AllNotifications.jsx
+  - PriorityNotifications.jsx
+
+---
+
+## Logging
+
+- Custom logging function is used
+- Sends logs to external logging API
+- Helps in tracking API calls and errors
+
+---
+
+## Error Handling
+
+- Handled API failures using try-catch
+- Checked response status before using data
+- Returned empty list if no notifications found
